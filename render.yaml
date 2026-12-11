@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: church-35-game-deck
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node server.mjs
+    healthCheckPath: /api/host/state
+    envVars:
+      - key: NODE_ENV
+        value: production

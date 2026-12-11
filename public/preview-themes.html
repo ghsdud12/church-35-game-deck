@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>35교구 게임 한마당 — 디자인 시안 3종 비교</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@600;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Noto Sans KR', sans-serif;
+        background: #111111;
+        color: #161412;
+        word-break: keep-all;
+      }
+
+      /* Top Switcher Bar */
+      .switcher {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #111111;
+        color: #ffffff;
+        padding: 14px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.14);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .switcher-title {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .switcher-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .sw-btn {
+        border: 1px solid rgba(255,255,255,0.25);
+        background: transparent;
+        color: #d4d4d8;
+        padding: 9px 16px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.15s ease;
+      }
+      .sw-btn.active {
+        background: #ffffff;
+        color: #111111;
+        border-color: #ffffff;
+      }
+      .view-toggle {
+        display: flex;
+        gap: 6px;
+      }
+      .vw-btn {
+        border: 1px solid rgba(255,255,255,0.22);
+        background: rgba(255,255,255,0.08);
+        color: #e4e4e7;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      .vw-btn.active {
+        background: #ffd60a;
+        color: #111111;
+        border-color: #ffd60a;
+      }
+
+      .stage {
+        min-height: calc(100vh - 64px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(16px, 3vw, 40px);
+      }
+
+      .frame {
+        width: 100%;
+        max-width: 1240px;
+        min-height: 700px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hidden { display: none !important; }
+
+      /* ================================================================
+         시안 A: 리소그래프 인쇄 포스터 (Editorial Risograph Print)
+         ================================================================ */
+      .theme-a .stage { background: #e8e2d5; }
+      .theme-a .frame {
+        background: #f5f0e6;
+        color: #161412;
+        border: 2px solid #161412;
+        padding: clamp(24px, 3.2vw, 44px);
+        background-image: radial-gradient(rgba(22,20,18,0.06) 1px, transparent 0);
+        background-size: 18px 18px;
+      }
+      .theme-a .meta-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 2px solid #161412;
+        padding-bottom: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .theme-a .q-title {
+        font-family: 'Hahmlet', 'Gowun Batang', serif;
+        font-size: clamp(28px, 3.6vw, 46px);
+        font-weight: 800;
+        line-height: 1.25;
+        margin: 22px 0;
+        letter-spacing: -0.02em;
+      }
+      .theme-a .ab-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 2px solid #161412;
+        border-bottom: 2px solid #161412;
+        flex: 1;
+      }
+      .theme-a .ab-col {
+        padding: clamp(24px, 3vw, 44px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .theme-a .ab-col:first-child {
+        border-right: 2px solid #161412;
+      }
+      .theme-a .ab-letter {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 16px;
+        font-weight: 800;
+        display: inline-block;
+        padding: 4px 10px;
+        border: 1.5px solid currentColor;
+      }
+      .theme-a .col-a .ab-letter { color: #1d3fd9; }
+      .theme-a .col-b .ab-letter { color: #d9381e; }
+      .theme-a .ab-text {
+        font-family: 'Hahmlet', serif;
+        font-size: clamp(28px, 3.6vw, 48px);
+        font-weight: 800;
+        line-height: 1.24;
+      }
+      .theme-a .foot-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 18px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .theme-a .prog-track {
+        flex: 1;
+        min-width: 200px;
+        height: 12px;
+        border: 1.5px solid #161412;
+        background: transparent;
+      }
+      .theme-a .prog-fill {
+        width: 72%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          -45deg,
+          #1d3fd9,
+          #1d3fd9 8px,
+          #161412 8px,
+          #161412 10px
+        );
+      }
+      .theme-a .action-btn {
+        background: #161412;
+        color: #f5f0e6;
+        border: none;
+        padding: 13px 28px;
+        font-family: 'Hahmlet', serif;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .theme-a .res-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 18px;
+        border: 2px solid #1d3fd9;
+        background: rgba(29, 63, 217, 0.08);
+        margin: 16px 0;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .theme-a .dual-lb {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        flex: 1;
+      }
+      .theme-a .lb-box {
+        border: 1.5px solid #161412;
+        background: #faf7f0;
+        padding: 18px 20px;
+      }
+      .theme-a .lb-head {
+        font-family: 'Hahmlet', serif;
+        font-size: 18px;
+        font-weight: 800;
+        padding-bottom: 10px;
+        border-bottom: 1.5px solid #161412;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .theme-a .lb-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 0;
+        border-bottom: 1px dashed rgba(22,20,18,0.22);
+        font-size: 15px;
+      }
+      .theme-a .lb-row:last-child { border-bottom: none; }
+
+      /* ================================================================
+         시안 B: 한국 TV 예능 스튜디오 (K-Variety Broadcast Studio)
+         ================================================================ */
+      .theme-b .stage { background: #141625; }
+      .theme-b .frame {
+        background: #fff9eb;
+        color: #111111;
+        border: 4px solid #111111;
+        box-shadow: 12px 12px 0 #ffd60a;
+        padding: clamp(22px, 3vw, 40px);
+      }
+      .theme-b .meta-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .theme-b .tag-stamp {
+        background: #ffd60a;
+        color: #111111;
+        border: 3px solid #111111;
+        box-shadow: 4px 4px 0 #111111;
+        padding: 6px 14px;
+        font-family: 'Do Hyeon', sans-serif;
+        font-size: 18px;
+        letter-spacing: 0.03em;
+        transform: rotate(-1.2deg);
+      }
+      .theme-b .live-pill {
+        background: #111111;
+        color: #ffd60a;
+        padding: 7px 16px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 14px;
+        font-weight: 800;
+      }
+      .theme-b .ab-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 18px;
+        align-items: stretch;
+        margin: 24px 0;
+        flex: 1;
+      }
+      .theme-b .ab-col {
+        border: 4px solid #111111;
+        padding: clamp(22px, 3vw, 38px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+        position: relative;
+      }
+      .theme-b .col-a {
+        background: #2454ff;
+        color: #ffffff;
+        box-shadow: 8px 8px 0 #111111;
+      }
+      .theme-b .col-b {
+        background: #ff4d2e;
+        color: #ffffff;
+        box-shadow: 8px 8px 0 #111111;
+      }
+      .theme-b .ab-letter {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: #111111;
+        color: #ffd60a;
+        padding: 4px 12px;
+        font-family: 'Black Han Sans', sans-serif;
+        font-size: 22px;
+      }
+      .theme-b .ab-text {
+        font-family: 'Do Hyeon', sans-serif;
+        font-size: clamp(32px, 4vw, 56px);
+        line-height: 1.2;
+        text-shadow: 3px 3px 0 rgba(0,0,0,0.28);
+      }
+      .theme-b .vs-burst {
+        align-self: center;
+        background: #ffd60a;
+        color: #111111;
+        border: 4px solid #111111;
+        box-shadow: 5px 5px 0 #111111;
+        width: 74px;
+        height: 74px;
+        display: grid;
+        place-items: center;
+        font-family: 'Black Han Sans', sans-serif;
+        font-size: 32px;
+        transform: rotate(-6deg);
+      }
+      .theme-b .foot-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        background: #ffffff;
+        border: 3px solid #111111;
+        padding: 14px 18px;
+        box-shadow: 5px 5px 0 #111111;
+        flex-wrap: wrap;
+      }
+      .theme-b .prog-track {
+        flex: 1;
+        min-width: 180px;
+        height: 16px;
+        border: 3px solid #111111;
+        background: #f4f4f5;
+      }
+      .theme-b .prog-fill {
+        width: 72%;
+        height: 100%;
+        background: #22c55e;
+      }
+      .theme-b .action-btn {
+        background: #111111;
+        color: #ffd60a;
+        border: 3px solid #111111;
+        padding: 12px 26px;
+        font-family: 'Do Hyeon', sans-serif;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .theme-b .res-banner {
+        background: #2454ff;
+        color: #ffffff;
+        border: 4px solid #111111;
+        box-shadow: 6px 6px 0 #111111;
+        padding: 14px 20px;
+        margin: 18px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'Do Hyeon', sans-serif;
+        font-size: 22px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .theme-b .dual-lb {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        flex: 1;
+      }
+      .theme-b .lb-box {
+        background: #ffffff;
+        border: 3px solid #111111;
+        box-shadow: 6px 6px 0 #111111;
+        padding: 16px 18px;
+      }
+      .theme-b .lb-head {
+        font-family: 'Do Hyeon', sans-serif;
+        font-size: 21px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid #111111;
+        display: flex;
+        justify-content: space-between;
+      }
+      .theme-b .lb-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 8px;
+        font-size: 15px;
+        font-weight: 700;
+        border-bottom: 1px solid #e4e4e7;
+      }
+      .theme-b .lb-row.top1 {
+        background: #ffd60a;
+        border: 2px solid #111111;
+        margin-bottom: 4px;
+      }
+
+      /* ================================================================
+         시안 C: 스위스 전광판 미니멀 (Swiss Athletic Scoreboard)
+         ================================================================ */
+      .theme-c .stage { background: #e5e5e2; }
+      .theme-c .frame {
+        background: #fafaf8;
+        color: #0d0d0d;
+        padding: clamp(28px, 3.6vw, 50px);
+        border: 1px solid #d4d4d0;
+      }
+      .theme-c .meta-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 3px solid #0d0d0d;
+        border-bottom: 1px solid #d4d4d0;
+        padding: 10px 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+      .theme-c .ab-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        margin: 28px 0;
+        flex: 1;
+        align-items: center;
+      }
+      .theme-c .ab-col {
+        border-top: 6px solid #0d0d0d;
+        padding-top: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .theme-c .col-a { border-top-color: #0b7a4b; }
+      .theme-c .col-b { border-top-color: #0d0d0d; }
+      .theme-c .ab-letter {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(44px, 5vw, 72px);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+      }
+      .theme-c .col-a .ab-letter { color: #0b7a4b; }
+      .theme-c .ab-text {
+        font-size: clamp(30px, 3.6vw, 48px);
+        font-weight: 900;
+        line-height: 1.22;
+        letter-spacing: -0.03em;
+      }
+      .theme-c .foot-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #0d0d0d;
+        padding-top: 16px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .theme-c .prog-track {
+        flex: 1;
+        min-width: 200px;
+        height: 6px;
+        background: #e5e5e2;
+      }
+      .theme-c .prog-fill {
+        width: 72%;
+        height: 100%;
+        background: #0b7a4b;
+      }
+      .theme-c .action-btn {
+        background: #0d0d0d;
+        color: #ffffff;
+        border: none;
+        padding: 13px 26px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+      }
+      .theme-c .res-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 16px 0;
+        border-bottom: 2px solid #0d0d0d;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .theme-c .dual-lb {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        flex: 1;
+      }
+      .theme-c .lb-head {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #0d0d0d;
+        margin-bottom: 6px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .theme-c .lb-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #e5e5e2;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .theme-c .lb-row.top1 {
+        color: #0b7a4b;
+        font-weight: 900;
+      }
+
+      @media (max-width: 820px) {
+        .theme-a .ab-grid, .theme-a .dual-lb,
+        .theme-b .ab-grid, .theme-b .dual-lb,
+        .theme-c .ab-grid, .theme-c .dual-lb {
+          grid-template-columns: 1fr;
+        }
+        .theme-a .ab-col:first-child { border-right: none; border-bottom: 2px solid #161412; }
+      }
+    </style>
+  </head>
+  <body class="theme-a">
+    <nav class="switcher">
+      <div class="switcher-title">35교구 게임 한마당 · 탈-AI 디자인 시안 3종</div>
+      <div class="switcher-tabs">
+        <button class="sw-btn active" onclick="setTheme('a', this)">시안 A · 리소그래프 인쇄 포스터</button>
+        <button class="sw-btn" onclick="setTheme('b', this)">시안 B · 한국 TV 예능 스튜디오</button>
+        <button class="sw-btn" onclick="setTheme('c', this)">시안 C · 스위스 전광판 미니멀</button>
+      </div>
+      <div class="view-toggle">
+        <button class="vw-btn active" onclick="setView('question', this)">① 문제 페이지</button>
+        <button class="vw-btn" onclick="setView('result', this)">② 다음 페이지 (이번 문제 + 누적 TOP 10)</button>
+      </div>
+    </nav>
+
+    <main class="stage">
+      <!-- VIEW 1: QUESTION PAGE -->
+      <section id="view-question" class="frame">
+        <div class="meta-bar">
+          <span class="tag-stamp">PART 01 · BALANCE 01 / 07 · 직장·일상</span>
+          <span class="live-pill">LIVE 36 / 50명 응답 (72%)</span>
+        </div>
+
+        <div class="ab-grid">
+          <div class="ab-col col-a">
+            <span class="ab-letter">OPTION A</span>
+            <div class="ab-text">월요일 휴무</div>
+            <div style="font-size:14px; opacity:0.7;">휴대폰에서 A 선택 · 소수파 +1점</div>
+          </div>
+
+          <div class="vs-burst" style="display:none" id="b-vs">VS</div>
+
+          <div class="ab-col col-b">
+            <span class="ab-letter">OPTION B</span>
+            <div class="ab-text">오후 3시 퇴근</div>
+            <div style="font-size:14px; opacity:0.7;">휴대폰에서 B 선택 · 소수파 +1점</div>
+          </div>
+        </div>
+
+        <div class="foot-bar">
+          <div style="font-size:14px; font-weight:700;">실시간 응답 36 / 50명</div>
+          <div class="prog-track"><div class="prog-fill"></div></div>
+          <button class="action-btn" onclick="setView('result', document.querySelectorAll('.vw-btn')[1])">
+            마감하고 다음 페이지(결과)로 →
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 2: RESULT PAGE (NEXT SLIDE — ROUND TOP 10 + CUMULATIVE TOP 10 SIDE BY SIDE) -->
+      <section id="view-result" class="frame hidden">
+        <div class="meta-bar">
+          <span class="tag-stamp">ROUND 01 결과 · 월요일 휴무 VS 오후 3시 퇴근</span>
+          <span class="live-pill">총 50명 응답 완료</span>
+        </div>
+
+        <div class="res-banner">
+          <div style="font-weight:800; font-size:clamp(18px,2.2vw,26px);">
+            소수파 승리: A 월요일 휴무 (20명 · 40%) → +1점!
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700;">
+            A 20명 (40%) : B 30명 (60%)
+          </div>
+        </div>
+
+        <div class="dual-lb">
+          <!-- Left: This Round's Top 10 (Fastest Winners) -->
+          <div class="lb-box">
+            <div class="lb-head">
+              <span>이번 문제 득점자 1~10위</span>
+              <span style="font-size:13px; opacity:0.65;">빠른 제출순 · 총 20명 득점</span>
+            </div>
+            <div class="lb-row top1"><span><strong>1위</strong> 김은혜 (1셀)</span><span>1.4초 · +1점</span></div>
+            <div class="lb-row"><span><strong>2위</strong> 박믿음 (2셀)</span><span>1.8초 · +1점</span></div>
+            <div class="lb-row"><span><strong>3위</strong> 정사랑 (3셀)</span><span>2.1초 · +1점</span></div>
+            <div class="lb-row"><span><strong>4위</strong> 강기쁨 (3셀)</span><span>2.5초 · +1점</span></div>
+            <div class="lb-row"><span><strong>5위</strong> 박화원 (6셀)</span><span>2.9초 · +1점</span></div>
+            <div class="lb-row"><span><strong>6위</strong> 하지우 (6셀)</span><span>3.2초 · +1점</span></div>
+            <div class="lb-row"><span><strong>7위</strong> 윤평강 (4셀)</span><span>3.6초 · +1점</span></div>
+            <div class="lb-row"><span><strong>8위</strong> 조충성 (7셀)</span><span>4.0초 · +1점</span></div>
+            <div class="lb-row"><span><strong>9위</strong> 장온유 (5셀)</span><span>4.4초 · +1점</span></div>
+            <div class="lb-row"><span><strong>10위</strong> 한절제 (8셀)</span><span>4.9초 · +1점</span></div>
+          </div>
+
+          <!-- Right: Overall Cumulative Top 10 -->
+          <div class="lb-box">
+            <div class="lb-head">
+              <span>전체 누적 순위 1~10위</span>
+              <span style="font-size:13px; opacity:0.65;">공동 순위 기준</span>
+            </div>
+            <div class="lb-row top1"><span><strong>1위</strong> 강믿음 (6셀)</span><span>+1 · <strong>5점</strong></span></div>
+            <div class="lb-row top1"><span><strong>1위</strong> 김은혜 (1셀)</span><span>+1 · <strong>5점</strong></span></div>
+            <div class="lb-row"><span><strong>3위</strong> 박믿음 (2셀)</span><span>+1 · <strong>4점</strong></span></div>
+            <div class="lb-row"><span><strong>3위</strong> 정사랑 (3셀)</span><span>+1 · <strong>4점</strong></span></div>
+            <div class="lb-row"><span><strong>3위</strong> 윤평강 (4셀)</span><span>+1 · <strong>4점</strong></span></div>
+            <div class="lb-row"><span><strong>6위</strong> 박화원 (6셀)</span><span>+1 · <strong>3점</strong></span></div>
+            <div class="lb-row"><span><strong>6위</strong> 하지우 (6셀)</span><span>+1 · <strong>3점</strong></span></div>
+            <div class="lb-row"><span><strong>6위</strong> 조충성 (7셀)</span><span>+1 · <strong>3점</strong></span></div>
+            <div class="lb-row"><span><strong>9위</strong> 장온유 (5셀)</span><span>+1 · <strong>2점</strong></span></div>
+            <div class="lb-row"><span><strong>9위</strong> 한절제 (8셀)</span><span>+1 · <strong>2점</strong></span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function setTheme(t, btn) {
+        document.body.className = 'theme-' + t;
+        document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('b-vs').style.display = t === 'b' ? 'grid' : 'none';
+      }
+      function setView(v, btn) {
+        document.getElementById('view-question').classList.toggle('hidden', v !== 'question');
+        document.getElementById('view-result').classList.toggle('hidden', v !== 'result');
+        document.querySelectorAll('.vw-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    </script>
+  </body>
+</html>

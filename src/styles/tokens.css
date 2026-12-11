@@ -1,0 +1,60 @@
+/* ===================================================================
+   THEME TOKENS — edit ONLY this :root block to re-theme the whole deck.
+   The SAME token vocabulary as the `slides` (Slidev) and `webdeck` skills,
+   so a brand looks identical across all of them. The values below are a
+   "dark product" default — REPLACE them to match the brief or the brand.
+   =================================================================== */
+:root {
+  /* Surfaces — K-Variety Broadcast Studio (Theme B) */
+  --bg: #141625;
+  --bg-grad-1: rgba(255, 214, 10, 0.14);
+  --bg-grad-2: rgba(36, 84, 255, 0.16);
+  --surface: #FFF9EB;
+  --surface-2: #FFFFFF;
+
+  /* Ink */
+  --fg: #FFF9EB;
+  --fg-muted: #CBD5E1;
+  --fg-faint: #94A3B8;
+
+  /* Hairlines */
+  --hair: rgba(255, 255, 255, 0.16);
+  --hair-2: rgba(255, 255, 255, 0.08);
+
+  /* Accent — Electric Studio Yellow */
+  --primary: #FFD60A;
+  --accent: linear-gradient(
+    115deg,
+    #FFD60A 0%,
+    #FF9F1C 100%
+  );
+  --accent-ink: #111111;
+
+  /* Radius — Sharp Print / Broadcast Frames */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+
+  /* Depth — Hard Comic/Variety Offset Shadows */
+  --shadow: 8px 8px 0 #111111;
+  --glow: 6px 6px 0 #FFD60A;
+
+  /* Type */
+  --font-head: 'Do Hyeon', 'Black Han Sans', 'Pretendard Variable', sans-serif;
+  --font-body: 'Pretendard Variable', 'Pretendard', -apple-system,
+    BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --dur: 0.32s;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Atmosphere */
+  --grain: 0.03;
+  --vignette: rgba(0, 0, 0, 0.34);
+
+  /* Responsive gutter — fluid side / vertical padding */
+  --gutter: clamp(16px, 4vw, 64px);
+  --gutter-y: clamp(20px, 4.5vh, 52px);
+}
