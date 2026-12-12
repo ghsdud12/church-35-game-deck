@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>35교구 게임 한마당 설명</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #f6f1e4;
+      --muted: #c8c0ae;
+      --stage: #12151c;
+      --yellow: #ffd60a;
+      --line: #111111;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--stage); color: var(--ink); }
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      overflow: hidden;
+    }
+    .deck { height: 100%; position: relative; }
+    .slide {
+      display: none;
+      height: 100%;
+      padding: clamp(28px, 5vh, 64px) clamp(24px, 5vw, 80px) 88px;
+      align-items: center;
+      gap: clamp(28px, 4vw, 72px);
+    }
+    .slide.on { display: flex; }
+    .copy { flex: 0 1 480px; min-width: 0; }
+    h1 {
+      font-family: "Do Hyeon", sans-serif;
+      font-weight: 400;
+      font-size: clamp(40px, 4.6vw, 64px);
+      line-height: 1.28;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+    .note {
+      margin: 0;
+      font-size: clamp(18px, 1.5vw, 22px);
+      line-height: 1.55;
+      color: var(--muted);
+      font-weight: 500;
+      word-break: keep-all;
+    }
+    .shot {
+      flex: 1 1 640px;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .shot img {
+      width: min(100%, 860px);
+      height: auto;
+      max-height: min(72vh, 640px);
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 10px;
+    }
+    .phone img {
+      width: min(100%, 320px);
+      max-height: 74vh;
+    }
+    .board {
+      width: min(100%, 760px);
+      background: #f4efe2;
+      color: var(--line);
+      border: 4px solid var(--line);
+      box-shadow: 8px 8px 0 var(--yellow);
+      padding: 22px 22px 18px;
+    }
+    .board h2 {
+      font-family: "Do Hyeon", sans-serif;
+      font-size: 28px;
+      margin: 0 0 14px;
+    }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .col {
+      background: #fff;
+      border: 3px solid var(--line);
+      padding: 12px 14px 8px;
+    }
+    .col p {
+      font-family: "Do Hyeon", sans-serif;
+      font-size: 22px;
+      margin: 0 0 8px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--line);
+    }
+    .col ol { list-style: none; margin: 0; padding: 0; }
+    .col li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e4e4e7;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .rank { color: #52525b; display: inline-block; width: 2.6em; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      background: var(--yellow);
+      color: var(--line);
+      border: 2px solid var(--line);
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .urls { margin: 8px 0 0; }
+    .urls a {
+      display: block;
+      margin-top: 16px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: clamp(18px, 1.6vw, 22px);
+      line-height: 1.35;
+      text-decoration: none;
+      word-break: keep-all;
+    }
+    .urls small {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--yellow);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .urls a:hover, .urls a:focus-visible { color: var(--yellow); }
+    .bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px clamp(24px, 5vw, 80px) 22px;
+      background: linear-gradient(transparent, rgba(18, 21, 28, 0.92) 40%);
+    }
+    .dots { display: flex; gap: 8px; }
+    .dots button {
+      width: 10px; height: 10px;
+      border-radius: 99px;
+      border: 0;
+      background: #3c4250;
+      padding: 0;
+      cursor: pointer;
+    }
+    .dots button.on { background: var(--yellow); width: 28px; }
+    .dots button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+    .count { font-size: 15px; color: var(--muted); font-weight: 700; }
+    .nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid #3c4250;
+      background: #1c212b;
+      color: var(--ink);
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .nav:hover { border-color: var(--yellow); color: var(--yellow); }
+    .nav:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+    .prev { left: 16px; }
+    .next { right: 16px; }
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .deck { height: auto; min-height: 100%; }
+      .slide { height: auto; min-height: 100dvh; }
+      .slide.on {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: 28px 20px 108px;
+      }
+      .copy { flex-basis: auto; }
+      h1 { font-size: clamp(32px, 9vw, 44px); }
+      .shot img { max-height: 48vh; }
+      .phone img { width: min(100%, 240px); max-height: 52vh; }
+      .nav { display: none; }
+      .cols { grid-template-columns: 1fr; }
+      .board { box-shadow: 6px 6px 0 var(--yellow); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+    <section class="slide on" aria-label="1">
+      <div class="copy">
+        <h1>큰 화면으로<br />문제를 보고,<br />휴대폰으로<br />답만 누릅니다.</h1>
+        <p class="note">문제는 모두 14개입니다. 앞 7개, 뒤 7개입니다.</p>
+      </div>
+      <div class="shot"><img src="/guide/shots/cover.png" alt="앞 화면. 35교구 게임 한마당 제목과 입장 QR 코드" /></div>
+    </section>
+
+    <section class="slide" aria-label="2">
+      <div class="copy">
+        <h1>QR을 찍고,<br />셀과 이름을 적습니다.</h1>
+        <p class="note">입장하기를 누르면 끝입니다. 답은 그 휴대폰으로 누릅니다.</p>
+      </div>
+      <div class="shot phone"><img src="/guide/shots/phone.png" alt="휴대폰 입장 화면. 소속 셀과 이름 칸, 입장하기 버튼" /></div>
+    </section>
+
+    <section class="slide" aria-label="3">
+      <div class="copy">
+        <h1>앞 7개.<br />둘 중 하나를 고릅니다.</h1>
+        <p class="note">더 적은 사람이 고른 쪽이 1점입니다. 똑같으면 고른 사람 모두 1점입니다.</p>
+      </div>
+      <div class="shot"><img src="/guide/shots/balance.png" alt="예시 문제. A 월요일 휴무, B 오후 3시 퇴근" /></div>
+    </section>
+
+    <section class="slide" aria-label="4">
+      <div class="copy">
+        <h1>뒤 7개.<br />네 개 중 맞는 것을 고릅니다.</h1>
+        <p class="note">맞히면 1점입니다. 마감 전까지는 답을 바꿀 수 있습니다.</p>
+      </div>
+      <div class="shot"><img src="/guide/shots/quiz.png" alt="예시 퀴즈. 보기 1번부터 4번" /></div>
+    </section>
+
+    <section class="slide" aria-label="5">
+      <div class="copy">
+        <h1>마감하면<br />앞 화면에 순위가 나옵니다.</h1>
+        <p class="note">휴대폰에는 순위가 나오지 않습니다. 14문제가 끝나면 최종 순위입니다.</p>
+      </div>
+      <div class="shot">
+        <div class="board" aria-label="순위 예시">
+          <span class="tag">예시</span>
+          <div class="cols">
+            <div class="col">
+              <p>이번 문제</p>
+              <ol>
+                <li><span><span class="rank">1위</span>김○○ · 3셀</span><span>1점</span></li>
+                <li><span><span class="rank">2위</span>이○○ · 1셀</span><span>1점</span></li>
+                <li><span><span class="rank">3위</span>박○○ · 5셀</span><span>1점</span></li>
+              </ol>
+            </div>
+            <div class="col">
+              <p>지금까지</p>
+              <ol>
+                <li><span><span class="rank">1위</span>김○○ · 3셀</span><span>4점</span></li>
+                <li><span><span class="rank">2위</span>최○○ · 7셀</span><span>3점</span></li>
+                <li><span><span class="rank">3위</span>정○○ · 2셀</span><span>3점</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="6">
+      <div class="copy">
+        <h1>내일도<br />이 주소입니다.</h1>
+        <div class="urls">
+          <a href="https://church35-gameshow.onrender.com/"><small>앞 화면</small>church35-gameshow.onrender.com</a>
+          <a href="https://church35-gameshow.onrender.com/play"><small>휴대폰</small>church35-gameshow.onrender.com/play</a>
+        </div>
+      </div>
+      <div class="shot"><img src="/guide/shots/cover.png" alt="앞 화면의 QR. 이 주소로 입장합니다" /></div>
+    </section>
+  </main>
+
+  <button class="nav prev" type="button" aria-label="이전">‹</button>
+  <button class="nav next" type="button" aria-label="다음">›</button>
+  <div class="bar">
+    <div class="dots" id="dots"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = document.getElementById("dots");
+    const count = document.getElementById("count");
+    let index = 0;
+
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", i + 1 + "번 슬라이드");
+      b.addEventListener("click", () => show(i));
+      dots.appendChild(b);
+    });
+
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle("on", i === index));
+      [...dots.children].forEach((dot, i) => dot.classList.toggle("on", i === index));
+      count.textContent = index + 1 + " / " + slides.length;
+    }
+
+    document.querySelector(".next").addEventListener("click", () => show(index + 1));
+    document.querySelector(".prev").addEventListener("click", () => show(index - 1));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+        event.preventDefault();
+        show(index + 1);
+      }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        show(index - 1);
+      }
+    });
+
+    let touchX = 0;
+    document.addEventListener("touchstart", (event) => { touchX = event.changedTouches[0].clientX; }, { passive: true });
+    document.addEventListener("touchend", (event) => {
+      const dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) < 40) return;
+      show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    show(0);
+  </script>
+</body>
+</html>

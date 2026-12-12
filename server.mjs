@@ -26,6 +26,7 @@ function getArg(name, fallback) {
 const HOST = getArg('--host', '0.0.0.0');
 const PORT = Number(getArg('--port', process.env.PORT || '8799'));
 const ROOT_DIR = path.resolve(__dirname, getArg('--root', 'dist'));
+const GUIDE_DIR = path.resolve(__dirname, 'guide');
 const STATE_FILE = path.resolve(
   __dirname,
   getArg('--state', 'data/session-state.json')
@@ -426,6 +427,39 @@ function resolveSafeStatic(rawPathname) {
   }
 }
 
+// Explanation slides live outside dist/, at /guide/
+function resolveGuide(rawPathname) {
+  const decoded = decodeURIComponent(rawPathname);
+  const normalized = path.posix.normalize(decoded);
+  if (normalized !== '/guide' && !normalized.startsWith('/guide/')) return null;
+
+  let rel = normalized.slice('/guide'.length);
+  if (rel === '' || rel === '/') rel = '/index.html';
+  const parts = rel.split('/').filter((p) => p && p !== '.');
+  if (parts.some((p) => p === '..')) return null;
+
+  let cur = GUIDE_DIR;
+  for (const part of parts) {
+    cur = path.join(cur, part);
+    try {
+      if (fs.lstatSync(cur).isSymbolicLink()) return null;
+    } catch {
+      return null;
+    }
+  }
+
+  try {
+    const st = fs.statSync(cur);
+    if (st.isDirectory()) return null;
+    const real = fs.realpathSync(cur);
+    const realRoot = fs.realpathSync(GUIDE_DIR);
+    if (!real.startsWith(realRoot + path.sep) && real !== realRoot) return null;
+    return real;
+  } catch {
+    return null;
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const pathname = url.pathname;
@@ -634,7 +668,14 @@ const server = http.createServer(async (req, res) => {
     return res.end('Method Not Allowed');
   }
 
-  const filePath = resolveSafeStatic(pathname);
+  if (pathname === '/guide') {
+    res.writeHead(308, { Location: '/guide/', 'Content-Length': '0' });
+    return res.end();
+  }
+
+  const filePath = pathname.startsWith('/guide/')
+    ? resolveGuide(pathname)
+    : resolveSafeStatic(pathname);
   if (!filePath) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('Not Found');
@@ -646,7 +687,11 @@ const server = http.createServer(async (req, res) => {
   res.writeHead(200, {
     'Content-Type': mime,
     'Content-Length': stat.size,
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable',
+    'Cache-Control': pathname.startsWith('/guide/')
+      ? 'no-cache'
+      : ext === '.html'
+        ? 'no-cache'
+        : 'public, max-age=31536000, immutable',
     'X-Content-Type-Options': 'nosniff',
   });
   if (req.method === 'HEAD') return res.end();
