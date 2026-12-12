@@ -1,0 +1,24 @@
+name: keep-awake
+
+on:
+  schedule:
+    # Every 10 minutes so the free instance stays awake through the presentation.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the live game through the end of 13 Dec KST
+        run: |
+          cutoff=$(date -u -d '2026-12-13 15:00:00' +%s)
+          now=$(date -u +%s)
+          if [ "$now" -gt "$cutoff" ]; then
+            echo "presentation window ended"
+            exit 0
+          fi
+          curl -fsS --retry 6 --retry-all-errors --retry-delay 5 --max-time 90 \
+            https://church35-gameshow.onrender.com/api/host/state \
+            -o /dev/null
+          echo "awake"

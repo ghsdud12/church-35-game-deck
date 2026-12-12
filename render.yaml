@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: church-35-game-deck
+    name: church35-gameshow
     runtime: node
     region: singapore
     plan: free
