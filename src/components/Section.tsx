@@ -11,11 +11,13 @@ export default function Section({
   n,
   kicker,
   title,
+  subtitle,
   image,
 }: {
   n?: number | string;
   kicker?: string;
   title: ReactNode;
+  subtitle?: ReactNode;
   image?: string;
   nav?: string;
   notes?: string;
@@ -41,6 +43,7 @@ export default function Section({
           </div>
         )}
         <h2 className="display">{title}</h2>
+        {subtitle ? <p className="sec-sub">{subtitle}</p> : null}
       </Reveal>
     </div>
   );

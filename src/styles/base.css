@@ -144,7 +144,8 @@ strong {
   color: var(--fg-faint);
 }
 .display {
-  font-weight: 600;
+  font-weight: 400;
+  font-synthesis: none;
   letter-spacing: -0.04em;
   line-height: 0.98;
   font-size: clamp(44px, 8vw, 116px);
@@ -1202,6 +1203,18 @@ strong {
       color-mix(in srgb, var(--primary) 9%, transparent),
       transparent 62%
     );
+}
+.sec-sub {
+  margin: 18px auto 0;
+  max-width: 18em;
+  font-family: var(--font-body);
+  font-size: clamp(22px, 2.6vw, 36px);
+  font-weight: 700;
+  font-synthesis: none;
+  font-feature-settings: normal;
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: #fff9eb;
 }
 .sec-ghost {
   position: absolute;

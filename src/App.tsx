@@ -182,22 +182,8 @@ function HostDeck() {
           notes="밸런스 게임 7문제 시작을 선언해 주세요!"
           n={1}
           kicker="PART 01 · BALANCE Q1 – Q7"
-          title={
-            <>
-              <span className="accent-text">밸런스 게임</span>
-              <span
-                style={{
-                  display: 'block',
-                  marginTop: 16,
-                  fontSize: 'clamp(20px, 2.4vw, 32px)',
-                  fontWeight: 600,
-                  color: '#FFF9EB',
-                }}
-              >
-                소수파에게 +1점! (동률 시 모두 +1점)
-              </span>
-            </>
-          }
+          title={<span className="accent-text">밸런스 게임</span>}
+          subtitle="소수파에게 +1점! (동률 시 모두 +1점)"
         />
 
         {/* #4~#17 밸런스 7문제 × (문제 + 결과) */}
@@ -209,22 +195,8 @@ function HostDeck() {
           notes="이제 35교구 4지선다 퀴즈 7문제로 넘어갑니다!"
           n={2}
           kicker="PART 02 · QUIZ Q1 – Q7"
-          title={
-            <>
-              <span className="accent-text">35교구 퀴즈</span>
-              <span
-                style={{
-                  display: 'block',
-                  marginTop: 16,
-                  fontSize: 'clamp(20px, 2.4vw, 32px)',
-                  fontWeight: 600,
-                  color: '#FFF9EB',
-                }}
-              >
-                우리 교구를 맞혀라! (정답자 +1점)
-              </span>
-            </>
-          }
+          title={<span className="accent-text">35교구 퀴즈</span>}
+          subtitle="우리 교구를 맞혀라! (정답자 +1점)"
         />
 
         {/* #19~#32 교구 퀴즈 7문제 × (문제 + 결과) */}

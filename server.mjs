@@ -283,13 +283,13 @@ function buildHostSnapshot() {
 
   const responseCounts = {};
   for (const q of QUESTIONS) {
-    responseCounts[q.id] = Object.keys(state.answers[q.id] || {}).length;
+    responseCounts[q.id] = liveAnswerCount(q.id);
   }
 
   const activeId = state.activeQuestionId;
   return {
     publicUrl: state.publicUrl,
-    playerCount: Object.keys(state.players).length,
+    playerCount: livePlayerCount(),
     activeQuestionId: activeId,
     activePhase: getActivePhase(),
     activeResponseCount: activeId ? responseCounts[activeId] || 0 : 0,
@@ -325,6 +325,64 @@ function buildPlayerSnapshot(playerId) {
 // SSE client registry
 const hostClients = new Set();
 const playerClients = new Set(); // { res, playerId }
+const PRESENCE_GRACE_MS = 3500;
+const disconnectTimers = new Map();
+
+function playerIsConnected(playerId) {
+  if (!playerId || !state.players[playerId]) return false;
+  for (const client of playerClients) {
+    if (client.playerId === playerId) return true;
+  }
+  return false;
+}
+
+function playerIsLive(playerId) {
+  return playerIsConnected(playerId) || disconnectTimers.has(playerId);
+}
+
+function livePlayerCount() {
+  const ids = new Set();
+  for (const client of playerClients) {
+    if (playerIsConnected(client.playerId)) ids.add(client.playerId);
+  }
+  for (const playerId of disconnectTimers.keys()) {
+    if (state.players[playerId]) ids.add(playerId);
+  }
+  return ids.size;
+}
+
+function liveAnswerCount(questionId) {
+  const answers = state.answers[questionId] || {};
+  let count = 0;
+  for (const playerId of Object.keys(answers)) {
+    if (playerIsLive(playerId)) count += 1;
+  }
+  return count;
+}
+
+function clearPresenceTimers() {
+  for (const timer of disconnectTimers.values()) clearTimeout(timer);
+  disconnectTimers.clear();
+}
+
+function markPlayerPresent(playerId) {
+  if (!state.players[playerId]) return;
+  const timer = disconnectTimers.get(playerId);
+  if (timer) {
+    clearTimeout(timer);
+    disconnectTimers.delete(playerId);
+  }
+}
+
+function markPlayerGone(playerId) {
+  if (!state.players[playerId]) return;
+  if (playerIsConnected(playerId) || disconnectTimers.has(playerId)) return;
+  const timer = setTimeout(() => {
+    disconnectTimers.delete(playerId);
+    if (!playerIsConnected(playerId)) broadcastAll();
+  }, PRESENCE_GRACE_MS);
+  disconnectTimers.set(playerId, timer);
+}
 
 function sendSse(res, eventName, data) {
   try {
@@ -484,8 +542,13 @@ const server = http.createServer(async (req, res) => {
     } else {
       const entry = { res, playerId };
       playerClients.add(entry);
-      sendSse(res, 'state', buildPlayerSnapshot(playerId));
-      req.on('close', () => playerClients.delete(entry));
+      markPlayerPresent(playerId);
+      if (state.players[playerId]) broadcastAll();
+      else sendSse(res, 'state', buildPlayerSnapshot(playerId));
+      req.on('close', () => {
+        playerClients.delete(entry);
+        markPlayerGone(playerId);
+      });
     }
     return;
   }
@@ -654,6 +717,7 @@ const server = http.createServer(async (req, res) => {
       if (!keepPlayers) {
         state.players = {};
       }
+      clearPresenceTimers();
       scheduleSave();
       broadcastAll();
       return sendJson(res, 200, buildHostSnapshot());
