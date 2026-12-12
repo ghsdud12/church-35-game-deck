@@ -1,5 +1,5 @@
 node_modules
 dist
-data
+/data
 qa-shots
 .DS_Store
