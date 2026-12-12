@@ -188,9 +188,9 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     totalInPart: 7,
     category: '목사님 TMI',
     question: '우리 교구 담당 목사님의 키는 몇 cm일까요?',
-    options: ['168cm', '170cm', '173cm', '176cm'],
+    options: ['168cm', '169cm', '173cm', '176cm'],
     correctOption: '2',
-    explanation: '정답은 ② 170cm! 목사님을 사랑하는 마음으로 눈썰미를 발휘해 주셨나요?',
+    explanation: '정답은 ② 169cm! 목사님을 사랑하는 마음으로 눈썰미를 발휘해 주셨나요?',
     mcNotes:
       '분위기 반전 웃음 퀴즈! 목사님을 잠깐 앞으로 모시거나 손 흔들어 주시면 현장이 빵 터집니다.',
   },
