@@ -459,7 +459,10 @@ const server = http.createServer(async (req, res) => {
   // ── Health / API Endpoints ────────────────────────────────────────────
   if ((req.method === 'GET' || req.method === 'HEAD') && (pathname === '/api/host/state' || pathname === '/healthz')) {
     if (req.method === 'HEAD') {
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Length': '0',
+      });
       return res.end();
     }
     return sendJson(res, 200, buildHostSnapshot());
